@@ -5,6 +5,11 @@ import textwrap
 import enum
 
 
+def _dot_id(name):
+    """Quote hyphenated IDs so they stay distinct from names with underscores."""
+    return f'"{name}"' if '-' in name else name
+
+
 class Rankdir(enum.Enum):
     BOTTOM_TOP = 'BT'
     TOP_BOTTOM = 'TB'
@@ -116,7 +121,7 @@ class RenderContext(object):
     def _nodename(self, x):
         """Return a valid node name.
         """
-        return x.replace('.', '_')
+        return _dot_id(x.replace('.', '_'))
 
     def _delattr(self, attr, key, value):
         if attr.get(key) == value:
@@ -242,8 +247,8 @@ class RenderBuffer(object):
             clusters = set()
             for clusterid, nodes in sorted(self.clusters.items()):
                 clusters.add(clusterid)
-                ctx.writeln('subgraph cluster_%s {' % clusterid)
-                ctx.writeln('    label = %s;' % clusterid)
+                ctx.writeln('subgraph %s {' % _dot_id('cluster_' + clusterid))
+                ctx.writeln('    label = %s;' % _dot_id(clusterid))
                 for n, attrs in nodes:
                     ctx.write_node(n, **attrs)
                 ctx.writeln('}')

@@ -160,7 +160,12 @@ class Target(object):
             self.modpath = self.relpath.replace(os.path.sep, '.')
         else:
             self.modpath = os.path.splitext(self.relpath)[0].replace(os.path.sep, '.')
-        for part in self.modpath.split('.'):
+        parts = self.modpath.split('.')
+        # run_script() reads a single file directly. Allow dashes in its
+        # (possibly dotted) filename, but still validate the parent packages.
+        if self.is_pysource and not self.is_dir and is_dotted_name(self.modname.replace('-', '_')):
+            parts = parts[:-len(self.modname.split('.'))]
+        for part in parts:
             if not part.isidentifier():
                 print(
                     "Cannot analyze {!r}: {!r} is not a valid Python "
