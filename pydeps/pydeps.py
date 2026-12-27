@@ -9,6 +9,7 @@ from pydeps.configs import Config
 
 from . import colors, cli, dot, py2depgraph, target
 from .depgraph2dot import dep2dot
+from .mermaid import dep2mermaid
 
 log = logging.getLogger(__name__)
 
@@ -49,9 +50,13 @@ def _pydeps(trgt, **kw):
         else:
             print(dep_graph.__json__())
 
-    dotsrc = depgraph_to_dotsrc(trgt, dep_graph, **kw)
+    mermaid = fmt in ('mmd', 'mermaid', 'md')
+    if mermaid and not no_output:
+        source = dep2mermaid(trgt, dep_graph, **kw)
+        _write_output(output, source.encode('utf-8'))
 
-    if not nodot:
+    if not nodot and (not mermaid or kw.get('show_dot')):
+        dotsrc = depgraph_to_dotsrc(trgt, dep_graph, **kw)
         if kw.get('show_dot'):
             cli.verbose("DOTSRC:")
             if dot_out:
@@ -64,7 +69,7 @@ def _pydeps(trgt, **kw):
             else:
                 print(dotsrc)
 
-        if not no_output:
+        if not no_output and not mermaid:
             try:
                 svg = dot.call_graphviz_dot(dotsrc, fmt)
             except OSError as cause:
@@ -77,12 +82,7 @@ def _pydeps(trgt, **kw):
             if fmt == 'svg':
                 svg = svg.replace(b'</title>', b'</title><style>.edge>path:hover{stroke-width:8}</style>')
 
-            try:
-                with open(output, 'wb') as fp:
-                    cli.verbose("Writing output to:", output)
-                    fp.write(svg)
-            except OSError as cause:
-                raise RuntimeError("While writing {!r}: {}".format(output, cause))
+            _write_output(output, svg)
 
             if show_svg:
                 try:
@@ -92,6 +92,15 @@ def _pydeps(trgt, **kw):
                     if cause.errno == 2:
                         helpful = " (can be caused by not finding the program to open this file)"
                     raise RuntimeError("While opening {!r}: {}{}".format(output, cause, helpful))
+
+
+def _write_output(output, data):
+    try:
+        with open(output, 'wb') as fp:
+            cli.verbose("Writing output to:", output)
+            fp.write(data)
+    except OSError as cause:
+        raise RuntimeError("While writing {!r}: {}".format(output, cause))
 
 
 def depgraph_to_dotsrc(target, dep_graph, **kw):

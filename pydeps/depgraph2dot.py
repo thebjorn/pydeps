@@ -31,7 +31,7 @@ class PyDepGraphDot(object):
     def __init__(self, **kw):
         self.kw = kw
 
-    def render(self, depgraph, ctx):
+    def render(self, depgraph, ctx, splitlength=14):
         with ctx.graph():
             visited = set()
             drawn = set()
@@ -82,7 +82,7 @@ class PyDepGraphDot(object):
 
                 ctx.write_node(
                     src.name,
-                    label=src.get_label(splitlength=14,
+                    label=src.get_label(splitlength=splitlength,
                                         rmprefix=self.kw.get('rmprefix')),
                     **kwargs
                 )

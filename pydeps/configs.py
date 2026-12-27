@@ -150,7 +150,7 @@ class Config(object):
     #: write output to 'file'
     output = None
 
-    #: output format (svg|png)
+    #: output format (svg|png|mmd|mermaid|md)
     format = 'svg'
 
     #: program to use to display the graph (png or svg file depending on the T
@@ -178,7 +178,7 @@ class Config(object):
     #: skip dot conversion
     no_dot = False
 
-    #: don't create .svg/.png file, implies --no-show (-t/-o will be ignored)
+    #: don't create a graph file, implies --no-show (-T/-o will be ignored)
     no_output = False
 
     #: show only import cycles

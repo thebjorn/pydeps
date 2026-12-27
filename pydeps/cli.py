@@ -142,7 +142,7 @@ def parse_args(argv=()):
 
     args.add('-v', '--verbose', default=0, dest='verbose', action='count', help="be more verbose (-vv, -vvv for more verbosity)")
     args.add('-o', default=None, kind="FNAME:output", dest='output', metavar="file", help="write output to 'file'")
-    args.add('-T', default='svg', dest='format', help="output format (svg|png)")
+    args.add('-T', default='svg', dest='format', help="output format (svg|png|mmd|mermaid|md)")
     args.add('--display', kind="FNAME:exe", default=None, help="program to use to display the graph (png or svg file depending on the T parameter)", metavar="PROGRAM")
     args.add('--noshow', '--no-show', action='store_true', default=False, dest='no_show', help="don't call external program to display graph")
     args.add('--show-deps', action='store_true', help="show output of dependency analysis")
@@ -151,7 +151,7 @@ def parse_args(argv=()):
     args.add('--show-dot', action='store_true', help="show output of dot conversion")
     args.add('--dot-output', dest='dot_out', default=None, kind="FNAME:output", help="write dot code to 'file'")
     args.add('--nodot', '--no-dot', action='store_true', default=False, dest='no_dot', help="skip dot conversion")
-    args.add('--no-output', action='store_true', help="don't create .svg/.png file, implies --no-show (-t/-o will be ignored)")
+    args.add('--no-output', action='store_true', help="don't create a graph file, implies --no-show (-T/-o will be ignored)")
     args.add('--show-cycles', action='store_true', help="show only import cycles")
     args.add('--debug-mf', default=0, type=int, metavar="INT", help="set the ModuleFinder.debug flag to this value")
     args.add('--noise-level', default=200, type=int, metavar="INT", help="exclude sources or sinks with degree greater than noise-level")

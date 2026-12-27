@@ -222,7 +222,7 @@ class RenderBuffer(object):
         self._remove_small_clusters()
 
         # collapse target cluster if requested
-        if self.collapse_target_cluster:
+        if self.collapse_target_cluster and self.clusters.get(target_cluster):
             self._collapse_cluster(target_cluster, self.clusters[target_cluster])
 
         # collapse clusters that are too big

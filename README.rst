@@ -35,7 +35,7 @@ How to install
 
     pip install pydeps
 
-To create graphs with ``pydeps`` you also need to install Graphviz_. Please follow the
+To create images with ``pydeps`` you also need to install Graphviz_. Please follow the
 installation instructions provided in the Graphviz link (and make
 sure the ``dot`` command is on your path).
 
@@ -70,7 +70,7 @@ Usage
       --find-package                         tries to automatically find the name of the current package.
       -v, --verbose                          be more verbose (-vv, -vvv for more verbosity)
       -o file                                write output to 'file'
-      -T FORMAT                              output format (svg|png)
+      -T FORMAT                              output format (svg|png|mmd|mermaid|md)
       --display PROGRAM                      program to use to display the graph (png or svg file depending on the T parameter)
       --noshow, --no-show                    don't call external program to display graph
       --show-deps                            show output of dependency analysis
@@ -79,7 +79,7 @@ Usage
       --show-dot                             show output of dot conversion
       --dot-output                           write dot code to file (instead of screen)
       --nodot, --no-dot                      skip dot conversion
-      --no-output                            don't create .svg/.png file, implies --no-show (-t/-o will be ignored)
+      --no-output                            don't create a graph file, implies --no-show (-T/-o will be ignored)
       --show-cycles                          show only import cycles
       --debug-mf INT                         set the ModuleFinder.debug flag to this value
       --noise-level INT                      exclude sources or sinks with degree greater than noise-level
@@ -338,6 +338,23 @@ When internal target package dependencies are unimportant, they can be collapsed
     shell> pydeps pydeps --collapse-target-cluster
 
 .. image:: https://raw.githubusercontent.com/mlga/pydeps/collapse-target/docs/_static/pydeps-collapse-target-cluster.svg?sanitize=true
+
+Mermaid and Markdown
+--------------------
+
+To include a dependency graph in a GitHub README, generate a fenced Mermaid
+code block and copy it into your Markdown file::
+
+    shell> pydeps mypackage -T md --rankdir LR -o dependencies.md
+
+For a standalone Mermaid flowchart, use ``-T mmd`` (or ``-T mermaid``)::
+
+    shell> pydeps mypackage -T mmd --show-cycles
+
+These formats write UTF-8 text without calling Graphviz or opening a viewer.
+As in the image output, arrows point from imported modules to their importers
+unless you pass ``--reverse``. Use ``--dot-output graph.dot`` to save the DOT
+source alongside the Mermaid file.
 
 Intermediate format
 -------------------
