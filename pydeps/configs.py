@@ -67,7 +67,7 @@ def load_toml(filename):
     if not HAVE_TOML:
         return {}
     try:
-        with open(filename) as fp:
+        with open(filename, encoding='utf-8') as fp:
             res = toml.loads(fp.read())
         return res['tool']['pydeps']
     except Exception as e:
